@@ -1,0 +1,25 @@
+Navigate to kafka directory:
+cd /opt/kafka/bin
+
+Start zookeeper:
+zookeeper-server-start.sh ../config/zookeeper.properties
+
+Start kafka:
+kafka-server-start.sh ../config/server.properties
+
+Creating topics:
+./kafka-topics.sh --create \ --topic tasks \ --bootstrap-server localhost:9092 \ --partitions 2 \ --replication-factor 1
+./kafka-topics.sh --create \ --topic results \ --bootstrap-server localhost:9092 \ --partitions 2 \ --replication-factor 1
+./kafka-topics.sh --create \ --topic heartbeats \ --bootstrap-server localhost:9092 \ --partitions 1 \ --replication-factor 1
+
+Or run ./create_topics.sh or ./recreate_topics.sh
+
+List topics:
+./kafka-topics.sh --list --bootstrap-server localhost:9092
+
+Delete topics:
+./kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic tasks
+./kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic results
+./kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic heartbeats
+
+Or run ./delete_topics.sh
